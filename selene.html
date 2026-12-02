@@ -11,7 +11,7 @@
 </style>
   <link rel="stylesheet" href="social-links.css">
   <link rel="stylesheet" href="background-color.css">
-  <link rel="stylesheet" href="print-preview.css">
+  <link rel="stylesheet" href="print-preview.css?v=borders-1">
 </head>
 <body>
 <header><h1>Selene</h1><p class="subtitle">Original Artwork | Helmamay Studios</p><a class="back" href="index.html">← Back to Gallery</a></header>
@@ -52,6 +52,16 @@
 <noscript><p>For a custom background color, include your color reference in Project details.</p></noscript>
 <input type="hidden" name="artwork" value="Selene"><input type="hidden" name="_subject" value="Helmamay Studios trade quote request — Selene">
 <label for="printSize">Paper size</label><select id="printSize" name="print_size"><option value="8 × 10 inches" data-sheet="8 / 10">8 × 10 inches</option><option value="11 × 14 inches" data-sheet="11 / 14">11 × 14 inches</option><option value="16 × 20 inches" data-sheet="16 / 20" selected>16 × 20 inches</option><option value="24 × 30 inches" data-sheet="24 / 30">24 × 30 inches (subject to availability)</option><option value="Custom size">Custom size — specify below</option></select>
+<fieldset class="print-finishes">
+  <legend>Paper border</legend>
+  <div class="print-finishes-grid">
+    <label class="print-finish"><input type="radio" name="Paper border" value="Standard print" data-border="0" checked><span class="print-finish-card"><span class="print-finish-example" style="--example-inset:0%"><img src="Selene.jpg" alt="" loading="lazy"></span><span>Standard print</span></span></label>
+    <label class="print-finish"><input type="radio" name="Paper border" value="1-inch white border" data-border="1"><span class="print-finish-card"><span class="print-finish-example" style="--example-inset:6%"><img src="Selene.jpg" alt="" loading="lazy"></span><span>1-inch border</span></span></label>
+    <label class="print-finish"><input type="radio" name="Paper border" value="2-inch white border" data-border="2"><span class="print-finish-card"><span class="print-finish-example" style="--example-inset:12%"><img src="Selene.jpg" alt="" loading="lazy"></span><span>2-inch border</span></span></label>
+    <label class="print-finish"><input type="radio" name="Paper border" value="3-inch white border" data-border="3"><span class="print-finish-card"><span class="print-finish-example" style="--example-inset:18%"><img src="Selene.jpg" alt="" loading="lazy"></span><span>3-inch border</span></span></label>
+  </div>
+  <p class="print-finish-note" id="print-finish-note" aria-live="polite">The selected size is the full sheet. Margins can vary to preserve the full image.</p>
+</fieldset>
 <label for="quantity">Quantity</label><input id="quantity" name="quantity" type="number" min="1" value="1" required>
 <label for="clientName">Your name *</label><input id="clientName" name="name" required autocomplete="name">
 <label for="company">Design firm / company *</label><input id="company" name="company" required>
@@ -70,7 +80,7 @@
 <script>
 const form=document.getElementById('quoteForm');const status=document.getElementById('formStatus');const button=document.getElementById('submitButton');form.addEventListener('submit',async(event)=>{event.preventDefault();button.disabled=true;status.textContent='Sending your request…';try{const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});if(response.ok){status.textContent='Thank you! Your trade quote request has been sent.';form.reset();window.HelmamayCustomizer.updatePreview();}else{status.textContent='We could not send your request. Please try again.';}}catch(error){status.textContent='There was a connection problem. Please try again.';}finally{button.disabled=false;}});
 </script>
-<script src="customizer.js?v=paper-1" defer></script>
+<script src="customizer.js?v=borders-1" defer></script>
 <script src="background-color.js" defer></script>
   <script src="social-links.js" defer></script>
 </body>

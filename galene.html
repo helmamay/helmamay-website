@@ -38,7 +38,7 @@
     @media (max-width: 700px) { h1 { font-size: 36px; } .gallery, .fields { grid-template-columns: 1fr; } .customize { margin-top: 60px; } }
   </style>
   <link rel="stylesheet" href="social-links.css">
-  <link rel="stylesheet" href="print-preview.css">
+  <link rel="stylesheet" href="print-preview.css?v=borders-1">
 </head>
 <body>
   <header>
@@ -64,6 +64,16 @@
         <input type="hidden" name="_subject" value="Helmamay Studios Trade Quote — Galene">
         <div class="fields">
           <div class="field"><label for="print-size">Paper size</label><select id="print-size" name="Print Size" required><option value="8 × 10 inches" data-sheet="8 / 10">8 × 10 inches</option><option value="11 × 14 inches" data-sheet="11 / 14">11 × 14 inches</option><option value="16 × 20 inches" data-sheet="16 / 20" selected>16 × 20 inches</option><option value="24 × 30 inches" data-sheet="24 / 30">24 × 30 inches (subject to availability)</option><option value="Custom size">Custom size — specify below</option></select></div>
+<fieldset class="print-finishes">
+  <legend>Paper border</legend>
+  <div class="print-finishes-grid">
+    <label class="print-finish"><input type="radio" name="Paper border" value="Standard print" data-border="0" checked><span class="print-finish-card"><span class="print-finish-example" style="--example-inset:0%"><img src="Galene1.png" alt="" loading="lazy"></span><span>Standard print</span></span></label>
+    <label class="print-finish"><input type="radio" name="Paper border" value="1-inch white border" data-border="1"><span class="print-finish-card"><span class="print-finish-example" style="--example-inset:6%"><img src="Galene1.png" alt="" loading="lazy"></span><span>1-inch border</span></span></label>
+    <label class="print-finish"><input type="radio" name="Paper border" value="2-inch white border" data-border="2"><span class="print-finish-card"><span class="print-finish-example" style="--example-inset:12%"><img src="Galene1.png" alt="" loading="lazy"></span><span>2-inch border</span></span></label>
+    <label class="print-finish"><input type="radio" name="Paper border" value="3-inch white border" data-border="3"><span class="print-finish-card"><span class="print-finish-example" style="--example-inset:18%"><img src="Galene1.png" alt="" loading="lazy"></span><span>3-inch border</span></span></label>
+  </div>
+  <p class="print-finish-note" id="print-finish-note" aria-live="polite">The selected size is the full sheet. Margins can vary to preserve the full image.</p>
+</fieldset>
           <div class="field"><label for="quantity">Quantity</label><input id="quantity" name="Quantity" type="number" min="1" value="1" required></div>
           <div class="field"><label for="name">Your Name *</label><input id="name" name="Name" autocomplete="name" required></div>
           <div class="field"><label for="company">Design Firm / Company *</label><input id="company" name="Company" required></div>
@@ -100,7 +110,7 @@ const form = document.getElementById('trade-form');
       } finally { button.disabled = false; }
     });
   </script>
-<script src="customizer.js?v=paper-1" defer></script>
+<script src="customizer.js?v=borders-1" defer></script>
   <script src="social-links.js" defer></script>
 </body>
 </html>

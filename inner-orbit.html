@@ -16,7 +16,7 @@
 </style>
   <link rel="stylesheet" href="social-links.css">
   <link rel="stylesheet" href="background-color.css">
-  <link rel="stylesheet" href="print-preview.css">
+  <link rel="stylesheet" href="print-preview.css?v=borders-1">
 </head>
 <body>
 <header><h1>Erato</h1><p class="subtitle">Original Artwork | Helmamay Studios</p><a class="back" href="index.html">← Back to Gallery</a></header>
@@ -59,6 +59,16 @@
 <noscript><p>For a custom background color, include your color reference in Project details.</p></noscript>
 <input type="hidden" name="artwork" value="Erato">
 <div class="field"><label for="print-size">Paper size</label><select id="print-size" name="print_size"><option value="8 × 10 inches" data-sheet="8 / 10">8 × 10 inches</option><option value="11 × 14 inches" data-sheet="11 / 14">11 × 14 inches</option><option value="16 × 20 inches" data-sheet="16 / 20" selected>16 × 20 inches</option><option value="24 × 30 inches" data-sheet="24 / 30">24 × 30 inches (subject to availability)</option><option value="Custom size">Custom size — specify below</option></select></div>
+<fieldset class="print-finishes">
+  <legend>Paper border</legend>
+  <div class="print-finishes-grid">
+    <label class="print-finish"><input type="radio" name="Paper border" value="Standard print" data-border="0" checked><span class="print-finish-card"><span class="print-finish-example" style="--example-inset:0%"><img src="a24 red purple.jpg" alt="" loading="lazy"></span><span>Standard print</span></span></label>
+    <label class="print-finish"><input type="radio" name="Paper border" value="1-inch white border" data-border="1"><span class="print-finish-card"><span class="print-finish-example" style="--example-inset:6%"><img src="a24 red purple.jpg" alt="" loading="lazy"></span><span>1-inch border</span></span></label>
+    <label class="print-finish"><input type="radio" name="Paper border" value="2-inch white border" data-border="2"><span class="print-finish-card"><span class="print-finish-example" style="--example-inset:12%"><img src="a24 red purple.jpg" alt="" loading="lazy"></span><span>2-inch border</span></span></label>
+    <label class="print-finish"><input type="radio" name="Paper border" value="3-inch white border" data-border="3"><span class="print-finish-card"><span class="print-finish-example" style="--example-inset:18%"><img src="a24 red purple.jpg" alt="" loading="lazy"></span><span>3-inch border</span></span></label>
+  </div>
+  <p class="print-finish-note" id="print-finish-note" aria-live="polite">The selected size is the full sheet. Margins can vary to preserve the full image.</p>
+</fieldset>
 <div class="field"><label for="quantity">Quantity</label><input id="quantity" name="quantity" type="number" min="1" max="999" value="1" required></div>
 <h3 class="form-heading">Request a Trade Quote</h3>
 <div class="field"><label for="contact-name">Your name *</label><input id="contact-name" name="name" type="text" autocomplete="name" required></div>
@@ -115,7 +125,7 @@ const form=document.getElementById('quote-form');
  });
 })();
 </script>
-<script src="customizer.js?v=paper-1" defer></script>
+<script src="customizer.js?v=borders-1" defer></script>
 <script src="background-color.js" defer></script>
   <script src="social-links.js" defer></script>
 </body>
