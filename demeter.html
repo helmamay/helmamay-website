@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Discover Demeter, original abstract artwork by Helmamay Studios for residential and commercial interiors. Custom sizing and framing available for interior designers.">
+<meta name="description" content="Discover Demeter, original abstract artwork by Helmamay Studios for residential and commercial interiors. Unframed fine-art paper prints available in multiple sizes for interior designers.">
       <link rel="canonical" href="https://www.helmamay.com/demeter.html">
 <title>Demeter | Original Abstract Art for Interiors | Helmamay Studios</title>
 <style>
@@ -24,6 +24,7 @@ form{max-width:670px;margin:0 auto;text-align:left;display:grid;grid-template-co
 @media(max-width:650px){.gallery{grid-template-columns:1fr}h1{font-size:30px}form{grid-template-columns:1fr}}
 </style>
   <link rel="stylesheet" href="social-links.css">
+  <link rel="stylesheet" href="print-preview.css">
 </head>
 <body>
 <header><h1>Demeter</h1><p class="subtitle">Original Artwork | Helmamay Studios</p><a class="back" href="index.html">← Back to Gallery</a></header>
@@ -37,15 +38,13 @@ form{max-width:670px;margin:0 auto;text-align:left;display:grid;grid-template-co
       <figure><img src="demeter4.png" alt="Demeter displayed in an interior setting" loading="lazy"></figure>
 </div>
 <section class="customize" aria-labelledby="customize-title">
-<h2 id="customize-title">Customize This Artwork</h2>
-<p>Explore frame and mat combinations, then request a trade quote for your project. Preview is illustrative; final proportions vary by print size.</p>
-<div class="preview-area"><div class="frame" id="preview-frame"><div class="mat" id="preview-mat"><img src="2026-09-26_180448.jpg" alt="Demeter artwork framing preview"></div></div></div>
+<h2 id="customize-title">Choose Your Print Size</h2>
+<p>Choose a paper size and request a trade quote. Fine-art paper prints are made to order and supplied unframed. Room mockups show styling examples.</p>
+<div class="preview-area"><div class="print-sheet"><img src="2026-09-26_180448.jpg" alt="Demeter fine-art print preview"></div></div>
 <form id="quote-form" action="https://formspree.io/f/xeaewlqp" method="POST">
 <input type="hidden" name="Artwork" value="Demeter"><input type="hidden" name="_subject" value="Helmamay Studios trade quote request — Demeter">
-<div class="field"><label for="print-size">Print size</label><select id="print-size" name="Print size" required><option>8 × 10 inches</option><option>16 × 20 inches</option><option>24 × 30 inches</option><option>Custom size (specify below)</option></select></div>
+<div class="field"><label for="print-size">Paper size</label><select id="print-size" name="Print size" required><option value="8 × 10 inches" data-sheet="8 / 10">8 × 10 inches</option><option value="11 × 14 inches" data-sheet="11 / 14">11 × 14 inches</option><option value="16 × 20 inches" data-sheet="16 / 20" selected>16 × 20 inches</option><option value="24 × 30 inches" data-sheet="24 / 30">24 × 30 inches (subject to availability)</option><option value="Custom size">Custom size — specify below</option></select></div>
 <div class="field"><label for="quantity">Quantity</label><input id="quantity" name="Quantity" type="number" min="1" value="1" required></div>
-<div class="field"><label for="frame-finish">Frame finish</label><select id="frame-finish" name="Frame finish"><option>Natural Wood</option><option>Black</option><option>White</option></select></div>
-<div class="field"><label for="matting">Matting</label><select id="matting" name="Matting"><option>White</option><option>Ivory</option><option>No Mat</option></select></div>
 <div class="field"><label for="client-name">Your name</label><input id="client-name" name="Name" autocomplete="name" required></div>
 <div class="field"><label for="company">Company / Design Studio</label><input id="company" name="Company" required></div>
 <div class="field"><label for="email">Email</label><input id="email" name="Email" type="email" autocomplete="email" required></div>
@@ -63,7 +62,7 @@ form{max-width:670px;margin:0 auto;text-align:left;display:grid;grid-template-co
 <script>
 const form=document.getElementById('quote-form');form.addEventListener('submit',async event=>{event.preventDefault();const button=document.getElementById('submit-button'),status=document.getElementById('form-status');button.disabled=true;status.textContent='Sending your request…';try{const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});if(!response.ok)throw new Error('Submission failed');status.textContent='Thank you! Your trade quote request has been sent.';form.reset();window.HelmamayCustomizer.updatePreview();}catch(error){status.textContent='We could not send your request. Please try again.';}finally{button.disabled=false;}});
 </script>
-<script src="customizer.js" defer></script>
+<script src="customizer.js?v=paper-1" defer></script>
   <script src="social-links.js" defer></script>
 </body>
 </html>

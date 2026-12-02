@@ -16,6 +16,7 @@
 </style>
   <link rel="stylesheet" href="social-links.css">
   <link rel="stylesheet" href="background-color.css">
+  <link rel="stylesheet" href="print-preview.css">
 </head>
 <body>
 <header><h1>Salus</h1><p class="subtitle">Original Artwork | Helmamay Studios</p><a class="back" href="index.html">← Back to Gallery</a></header>
@@ -28,10 +29,10 @@
 <figure><img src="salus6.PNG" alt="Salus interior mockup 4"></figure>
 </div>
 <section class="customize" aria-labelledby="custom-heading">
-<h2 id="custom-heading">Customize This Artwork</h2>
-<p>Explore framing options for your project. Available exclusively to design professionals.</p>
+<h2 id="custom-heading">Choose Your Print Size</h2>
+<p>Choose a paper size and request a trade quote. Fine-art paper prints are made to order and supplied unframed. Room mockups show styling examples.</p>
 <div class="custom-layout">
-<div class="preview-area" aria-label="Framing preview"><div class="frame" id="preview-frame"><div class="mat" id="preview-mat"><img data-color-preview src="salus.jpg" alt="Salus with selected frame and mat"></div></div></div>
+<div class="preview-area" aria-label="Unframed print preview"><div class="print-sheet"><img data-color-preview src="salus.jpg" alt="Salus fine-art print preview"></div></div>
 <div class="controls">
 <form id="quote-form" action="https://formspree.io/f/xeaewlqp" method="POST">
 <input type="hidden" id="background-value" name="artwork_background" value="Original white background">
@@ -51,14 +52,12 @@
 </div>
 <div class="field"><label for="background-reference">Paint brand / color reference (optional)</label><input id="background-reference" name="background_color_reference" type="text" placeholder="Brand and color name or number" disabled></div>
 <button type="button" id="background-reset">Restore original white background</button>
-<p class="fineprint">Color changes appear in the artwork and framing previews. Room mockups show the original version. Screen colors are illustrative. Final color will be confirmed with a print proof.</p>
+<p class="fineprint">Color changes appear in the artwork and print previews. Room mockups show the original version. Screen colors are illustrative. Final color will be confirmed with a print proof.</p>
 </fieldset>
 <p id="background-status" class="fineprint" role="status" aria-live="polite">Loading background color preview…</p>
 <noscript><p>For a custom background color, include your color reference in Project details.</p></noscript>
 <input type="hidden" name="artwork" value="Salus">
-<div class="field"><label for="print-size">Print size</label><select id="print-size" name="print_size"><option>8 × 10 inches</option><option selected>16 × 20 inches</option><option>24 × 30 inches</option><option>Custom size — discuss availability</option></select></div>
-<div class="field"><label for="mat-choice">Matting</label><select id="mat-choice" name="matting"><option value="White">White</option><option value="Ivory">Ivory</option><option value="No mat">No mat</option></select></div>
-<div class="field"><label for="frame-choice">Frame finish</label><select id="frame-choice" name="frame_finish"><option value="Natural wood">Natural wood</option><option value="Black">Black</option><option value="White">White</option></select></div>
+<div class="field"><label for="print-size">Paper size</label><select id="print-size" name="print_size"><option value="8 × 10 inches" data-sheet="8 / 10">8 × 10 inches</option><option value="11 × 14 inches" data-sheet="11 / 14">11 × 14 inches</option><option value="16 × 20 inches" data-sheet="16 / 20" selected>16 × 20 inches</option><option value="24 × 30 inches" data-sheet="24 / 30">24 × 30 inches (subject to availability)</option><option value="Custom size">Custom size — specify below</option></select></div>
 <div class="field"><label for="quantity">Quantity</label><input id="quantity" name="quantity" type="number" min="1" max="999" value="1" required></div>
 <h3 class="form-heading">Request a Trade Quote</h3>
 <div class="field"><label for="contact-name">Your name *</label><input id="contact-name" name="name" type="text" autocomplete="name" required></div>
@@ -66,10 +65,10 @@
 <div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
 <div class="field"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
 <div class="field"><label for="project-location">Project location (optional)</label><input id="project-location" name="project_location" type="text" placeholder="Town or neighborhood"></div>
-<div class="field"><label for="notes">Project details or special requests</label><textarea id="notes" name="message" placeholder="Timeline, custom dimensions, framing requests, or other details"></textarea></div>
+<div class="field"><label for="notes">Project details or special requests</label><textarea id="notes" name="message" placeholder="Timeline, custom paper dimensions, or other project details"></textarea></div>
 <input type="hidden" name="_subject" value="Helmamay Studios — Salus Trade Quote Request">
 <button type="submit" id="submit-quote">SUBMIT QUOTE REQUEST</button>
-<p class="fineprint">This is an inquiry, not an order. Sizes, finishes, and availability are subject to confirmation. Preview is illustrative; colors and proportions may vary.</p>
+<p class="fineprint">This is an inquiry, not an order. Paper sizes and availability are subject to confirmation. Preview is illustrative; colors and proportions may vary.</p>
 <p class="status" id="status" role="status" aria-live="polite"></p>
 </form>
 </div></div></section>
@@ -109,7 +108,7 @@ const form=document.getElementById('quote-form');
  });
 })();
 </script>
-<script src="customizer.js" defer></script>
+<script src="customizer.js?v=paper-1" defer></script>
 <script src="background-color.js" defer></script>
   <script src="social-links.js" defer></script>
 </body>

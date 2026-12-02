@@ -37,6 +37,7 @@
     @media (max-width: 700px) { h1 { font-size: 36px; } .gallery, .controls, .quote { grid-template-columns: 1fr; } }
   </style>
   <link rel="stylesheet" href="social-links.css">
+  <link rel="stylesheet" href="print-preview.css">
 </head>
 <body>
   <header>
@@ -54,19 +55,17 @@
       <figure><img src="Aglaia1.png" alt="Aglaia interior mockup 1"></figure>
     </div>
     <section class="customize" aria-labelledby="customize-heading">
-      <h2 id="customize-heading">Customize This Artwork</h2>
-      <p>Explore frame and mat combinations, then request a personalized trade quote for your project. Preview is illustrative; final proportions depend on the selected print size.</p>
+      <h2 id="customize-heading">Choose Your Print Size</h2>
+      <p>Choose a paper size and request a trade quote. Fine-art paper prints are made to order and supplied unframed. Room mockups show styling examples.</p>
       <div class="preview-area">
-        <div class="frame" id="frame-preview"><div class="mat" id="mat-preview"><img src="Aglaia.JPG" alt="Aglaia artwork framing preview"></div></div>
+        <div class="print-sheet"><img src="Aglaia.JPG" alt="Aglaia fine-art print preview"></div>
       </div>
       <div class="controls">
-        <div class="field"><label for="frame-finish">Frame finish</label><select id="frame-finish" form="quote-form" name="Frame finish"><option>Natural Wood</option><option>Black</option><option>White</option></select></div>
-        <div class="field"><label for="matting">Matting</label><select id="matting" form="quote-form" name="Matting"><option>White</option><option>Ivory</option><option>No Mat</option></select></div>
       </div>
       <form id="quote-form" class="quote" action="https://formspree.io/f/xeaewlqp" method="POST">
         <input type="hidden" name="Artwork" value="Aglaia">
         <input type="hidden" name="_subject" value="Helmamay Studios trade quote request — Aglaia">
-        <div class="field"><label for="print-size">Print size</label><select id="print-size" name="Print size" required><option value="8 × 10 inches">8 × 10 inches</option><option value="16 × 20 inches">16 × 20 inches</option><option value="24 × 30 inches">24 × 30 inches</option><option value="Custom size">Custom size (specify below)</option></select></div>
+        <div class="field"><label for="print-size">Paper size</label><select id="print-size" name="Print size" required><option value="8 × 10 inches" data-sheet="8 / 10">8 × 10 inches</option><option value="11 × 14 inches" data-sheet="11 / 14">11 × 14 inches</option><option value="16 × 20 inches" data-sheet="16 / 20" selected>16 × 20 inches</option><option value="24 × 30 inches" data-sheet="24 / 30">24 × 30 inches (subject to availability)</option><option value="Custom size">Custom size — specify below</option></select></div>
         <div class="field"><label for="quantity">Quantity</label><input id="quantity" name="Quantity" type="number" min="1" value="1" required></div>
         <div class="field"><label for="client-name">Your name</label><input id="client-name" name="Name" autocomplete="name" required></div>
         <div class="field"><label for="company">Design firm / company</label><input id="company" name="Company" autocomplete="organization" required></div>
@@ -100,7 +99,7 @@ const form = document.getElementById('quote-form');
       } finally { button.disabled = false; }
     });
   </script>
-<script src="customizer.js" defer></script>
+<script src="customizer.js?v=paper-1" defer></script>
   <script src="social-links.js" defer></script>
 </body>
 </html>

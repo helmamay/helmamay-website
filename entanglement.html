@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Discover Terra, original abstract artwork by Helmamay Studios for residential and commercial interiors. Custom sizing and framing available for interior designers.">
+<meta name="description" content="Discover Terra, original abstract artwork by Helmamay Studios for residential and commercial interiors. Unframed fine-art paper prints available in multiple sizes for interior designers.">
   <link rel="canonical" href="https://www.helmamay.com/entanglement.html">
   <title>Terra | Original Abstract Art for Interiors | Helmamay Studios</title>
   <style>
@@ -37,6 +37,7 @@
     @media (max-width: 650px) { .gallery, .fields { grid-template-columns: 1fr; } h1 { font-size: 30px; } .mat { padding: 20px; } }
   </style>
   <link rel="stylesheet" href="social-links.css">
+  <link rel="stylesheet" href="print-preview.css">
 </head>
 <body>
   <header>
@@ -53,19 +54,17 @@
       <figure><img src="Smartist_364D99C4-43AC-48DE-B205-1BD932E59DF6.png" alt="Terra displayed in an interior setting"></figure>
     </div>
     <section class="customize" aria-labelledby="customize-title">
-      <h2 id="customize-title">Customize This Artwork</h2>
-      <p class="customize-intro">Explore frame and matting combinations, then request a custom trade quote for your project. Local pickup and delivery are available by arrangement.</p>
-      <div class="preview" aria-label="Artwork frame and mat preview">
-        <div class="frame" id="frame-preview"><div class="mat" id="mat-preview"><img src="a15%20green%20purple.jpg" alt="Terra shown with selected frame and matting"></div></div>
+      <h2 id="customize-title">Choose Your Print Size</h2>
+      <p class="customize-intro">Choose a paper size and request a trade quote. Fine-art paper prints are made to order and supplied unframed. Room mockups show styling examples.</p>
+      <div class="preview" aria-label="Unframed print preview">
+        <div class="print-sheet"><img src="a15%20green%20purple.jpg" alt="Terra fine-art print preview"></div>
       </div>
       <form id="quote-form" action="https://formspree.io/f/xeaewlqp" method="POST">
         <input type="hidden" name="Artwork" value="Terra">
         <input type="hidden" name="_subject" value="Helmamay Studios trade quote request: Terra">
         <div class="fields">
-          <div class="field"><label for="print-size">Print size</label><select id="print-size" name="Print size" required><option value="8 x 10 inches">8 × 10 inches</option><option value="16 x 20 inches">16 × 20 inches</option><option value="24 x 30 inches">24 × 30 inches</option><option value="Custom size">Custom size (specify below)</option></select></div>
+          <div class="field"><label for="print-size">Paper size</label><select id="print-size" name="Print size" required><option value="8 × 10 inches" data-sheet="8 / 10">8 × 10 inches</option><option value="11 × 14 inches" data-sheet="11 / 14">11 × 14 inches</option><option value="16 × 20 inches" data-sheet="16 / 20" selected>16 × 20 inches</option><option value="24 × 30 inches" data-sheet="24 / 30">24 × 30 inches (subject to availability)</option><option value="Custom size">Custom size — specify below</option></select></div>
           <div class="field"><label for="quantity">Quantity</label><input id="quantity" name="Quantity" type="number" min="1" value="1" required></div>
-          <div class="field"><label for="frame-finish">Frame finish</label><select id="frame-finish" name="Frame finish"><option value="Natural wood">Natural Wood</option><option value="Black">Black</option><option value="White">White</option></select></div>
-          <div class="field"><label for="matting">Matting</label><select id="matting" name="Matting"><option value="White">White</option><option value="Ivory">Ivory</option><option value="No mat">No Mat</option></select></div>
           <div class="field"><label for="customer-name">Name</label><input id="customer-name" name="Name" autocomplete="name" required></div>
           <div class="field"><label for="company">Company / Design Studio</label><input id="company" name="Company" required></div>
           <div class="field"><label for="email">Email</label><input id="email" type="email" name="email" autocomplete="email" required></div>
@@ -100,7 +99,7 @@ const form = document.getElementById('quote-form');
       } finally { submit.disabled = false; }
     });
   </script>
-<script src="customizer.js" defer></script>
+<script src="customizer.js?v=paper-1" defer></script>
   <script src="social-links.js" defer></script>
 </body>
 </html>

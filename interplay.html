@@ -15,6 +15,7 @@
 </style>
   <link rel="stylesheet" href="social-links.css">
   <link rel="stylesheet" href="background-color.css">
+  <link rel="stylesheet" href="print-preview.css">
 </head>
 <body>
 <header><h1>Nerio</h1><p class="subtitle">Original Artwork | Helmamay Studios</p><a class="back" href="index.html">← Back to Gallery</a></header>
@@ -28,9 +29,9 @@
       <figure><img src="Smartist_685EA992-8A71-4CE2-831E-8FAB1226335C.png" alt="Nerio displayed in an interior setting" loading="lazy"></figure>
 </div>
 <section class="customize" aria-labelledby="custom-title">
-<h2 id="custom-title">Customize This Artwork</h2>
-<p>Explore frame and matting combinations, then request a custom trade quote for your project. Preview is illustrative; final proportions may vary by print size.</p>
-<div class="preview-wrap"><div class="frame" id="frame"><div class="mat" id="mat"><img data-color-preview src="a13 blue red.jpg" alt="Nerio framing and matting preview"></div></div></div>
+<h2 id="custom-title">Choose Your Print Size</h2>
+<p>Choose a paper size and request a trade quote. Fine-art paper prints are made to order and supplied unframed. Room mockups show styling examples.</p>
+<div class="preview-wrap"><div class="print-sheet"><img data-color-preview src="a13 blue red.jpg" alt="Nerio fine-art print preview"></div></div>
 <form id="quote-form" action="https://formspree.io/f/xeaewlqp" method="POST">
 <input type="hidden" id="background-value" name="artwork_background" value="Original white background">
 <fieldset id="background-controls" data-mask="nerio-background-mask.json" disabled>
@@ -49,15 +50,13 @@
 </div>
 <div class="field"><label for="background-reference">Paint brand / color reference (optional)</label><input id="background-reference" name="background_color_reference" type="text" placeholder="Brand and color name or number" disabled></div>
 <button type="button" id="background-reset">Restore original white background</button>
-<p class="fineprint">Color changes appear in the artwork and framing previews. Room mockups show the original version. Screen colors are illustrative. Final color will be confirmed with a print proof.</p>
+<p class="fineprint">Color changes appear in the artwork and print previews. Room mockups show the original version. Screen colors are illustrative. Final color will be confirmed with a print proof.</p>
 </fieldset>
 <p id="background-status" class="fineprint" role="status" aria-live="polite">Loading background color preview…</p>
 <noscript><p>For a custom background color, include your color reference in Project details.</p></noscript>
 <input type="hidden" name="Artwork" value="Nerio"><input type="hidden" name="_subject" value="Helmamay Studios Trade Quote — Nerio">
 <div class="choices">
-<div class="field"><label for="frame-finish">Frame finish</label><select id="frame-finish" name="Frame finish"><option>Natural Wood</option><option>Black</option><option>White</option></select></div>
-<div class="field"><label for="mat-choice">Matting</label><select id="mat-choice" name="Matting"><option>White</option><option>Ivory</option><option>No Mat</option></select></div>
-<div class="field"><label for="print-size">Print size</label><select id="print-size" name="Print size"><option>8 × 10 inches</option><option>16 × 20 inches</option><option>24 × 30 inches</option><option>Custom size — specify below</option></select></div>
+<div class="field"><label for="print-size">Paper size</label><select id="print-size" name="Print size"><option value="8 × 10 inches" data-sheet="8 / 10">8 × 10 inches</option><option value="11 × 14 inches" data-sheet="11 / 14">11 × 14 inches</option><option value="16 × 20 inches" data-sheet="16 / 20" selected>16 × 20 inches</option><option value="24 × 30 inches" data-sheet="24 / 30">24 × 30 inches (subject to availability)</option><option value="Custom size">Custom size — specify below</option></select></div>
 <div class="field"><label for="quantity">Quantity</label><input id="quantity" name="Quantity" type="number" min="1" value="1" required></div>
 </div>
 <div class="form-fields">
@@ -79,7 +78,7 @@
 const form=document.getElementById('quote-form'),status=document.getElementById('status'),submit=document.getElementById('submit');
 form.addEventListener('submit',async function(e){e.preventDefault();status.textContent='Sending your request…';submit.disabled=true;try{const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});if(!response.ok)throw new Error('Submission failed');status.textContent='Thank you. Your trade quote request has been sent.';form.reset();window.HelmamayCustomizer.updatePreview();}catch(err){status.textContent='Your request could not be sent. Please try again.';}finally{submit.disabled=false;}});
 </script>
-<script src="customizer.js" defer></script>
+<script src="customizer.js?v=paper-1" defer></script>
 <script src="background-color.js" defer></script>
   <script src="social-links.js" defer></script>
 </body>

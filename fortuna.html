@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Discover Fortuna, original abstract artwork by Helmamay Studios for residential and commercial interiors. Custom sizing and framing available for interior designers.">
+<meta name="description" content="Discover Fortuna, original abstract artwork by Helmamay Studios for residential and commercial interiors. Unframed fine-art paper prints available in multiple sizes for interior designers.">
   <link rel="canonical" href="https://www.helmamay.com/fortuna.html">
 <title>Fortuna | Original Abstract Art for Interiors | Helmamay Studios</title>
 <style>
@@ -11,6 +11,7 @@
 </style>
   <link rel="stylesheet" href="social-links.css">
   <link rel="stylesheet" href="background-color.css">
+  <link rel="stylesheet" href="print-preview.css">
 </head>
 <body>
 <header><h1>Fortuna</h1><p class="subtitle">Original Artwork | Helmamay Studios</p><a class="back" href="index.html">← Back to Gallery</a></header>
@@ -25,9 +26,9 @@
 <figure><img src="fortuna4.png" alt="Fortuna interior mockup 4"></figure>
 </div>
 <section class="customize" aria-labelledby="customize-heading">
-<h2 id="customize-heading">Customize This Artwork</h2>
-<p class="intro">Explore frame and mat combinations, then request a personalized trade quote for your project.</p>
-<div class="preview-area"><div class="frame" id="framePreview"><div class="mat" id="matPreview"><img data-color-preview src="Fortuna_website.jpg" alt="Fortuna with selected frame and mat"></div></div></div>
+<h2 id="customize-heading">Choose Your Print Size</h2>
+<p class="intro">Choose a paper size and request a trade quote. Fine-art paper prints are made to order and supplied unframed. Room mockups show styling examples.</p>
+<div class="preview-area"><div class="print-sheet"><img data-color-preview src="Fortuna_website.jpg" alt="Fortuna fine-art print preview"></div></div>
 <form id="quoteForm" class="quote-form" action="https://formspree.io/f/xeaewlqp" method="POST">
 <input type="hidden" id="background-value" name="artwork_background" value="Original white background">
 <fieldset id="background-controls" data-mask="fortuna-background-mask.json" disabled>
@@ -46,14 +47,12 @@
 </div>
 <div class="field"><label for="background-reference">Paint brand / color reference (optional)</label><input id="background-reference" name="background_color_reference" type="text" placeholder="Brand and color name or number" disabled></div>
 <button type="button" id="background-reset">Restore original white background</button>
-<p class="fineprint">Color changes appear in the artwork and framing previews. Room mockups show the original version. Screen colors are illustrative. Final color will be confirmed with a print proof.</p>
+<p class="fineprint">Color changes appear in the artwork and print previews. Room mockups show the original version. Screen colors are illustrative. Final color will be confirmed with a print proof.</p>
 </fieldset>
 <p id="background-status" class="fineprint" role="status" aria-live="polite">Loading background color preview…</p>
 <noscript><p>For a custom background color, include your color reference in Project details.</p></noscript>
 <input type="hidden" name="Artwork" value="Fortuna"><input type="hidden" name="_subject" value="Helmamay Studios trade quote request — Fortuna">
-<label for="printSize">Print size</label><select id="printSize" name="Print size" required><option value="8 × 10 inches">8 × 10 inches</option><option value="16 × 20 inches">16 × 20 inches</option><option value="24 × 30 inches">24 × 30 inches</option><option value="Custom size">Custom size — describe below</option></select>
-<label for="frameFinish">Frame finish</label><select id="frameFinish" name="Frame finish" required><option value="Natural Wood">Natural Wood</option><option value="Black">Black</option><option value="White">White</option></select>
-<label for="matting">Matting</label><select id="matting" name="Matting" required><option value="White">White</option><option value="Ivory">Ivory</option><option value="No Mat">No Mat</option></select>
+<label for="printSize">Paper size</label><select id="printSize" name="Print size" required><option value="8 × 10 inches" data-sheet="8 / 10">8 × 10 inches</option><option value="11 × 14 inches" data-sheet="11 / 14">11 × 14 inches</option><option value="16 × 20 inches" data-sheet="16 / 20" selected>16 × 20 inches</option><option value="24 × 30 inches" data-sheet="24 / 30">24 × 30 inches (subject to availability)</option><option value="Custom size">Custom size — specify below</option></select>
 <label for="quantity">Quantity</label><input id="quantity" name="Quantity" type="number" min="1" step="1" value="1" required>
 <label for="clientName">Your name</label><input id="clientName" name="Name" autocomplete="name" required>
 <label for="company">Company / design studio</label><input id="company" name="Company" autocomplete="organization" required>
@@ -75,7 +74,7 @@ const form=document.getElementById('quoteForm');const status=document.getElement
 form.addEventListener('submit',async function(event){event.preventDefault();button.disabled=true;status.textContent='Sending your request…';try{const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});if(response.ok){status.textContent='Thank you. Your quote request has been sent.';form.reset();window.HelmamayCustomizer.updatePreview();}else{status.textContent='Your request could not be sent. Please try again.';}}catch(error){status.textContent='Connection problem. Please try again.';}finally{button.disabled=false;}});
 })();
 </script>
-<script src="customizer.js" defer></script>
+<script src="customizer.js?v=paper-1" defer></script>
 <script src="background-color.js" defer></script>
   <script src="social-links.js" defer></script>
 </body>

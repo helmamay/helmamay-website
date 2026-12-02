@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Discover Enodia, original abstract artwork by Helmamay Studios for residential and commercial interiors. Custom sizing and framing available for interior designers and decorators.">
+<meta name="description" content="Discover Enodia, original abstract artwork by Helmamay Studios for residential and commercial interiors. Unframed fine-art paper prints available in multiple sizes for interior designers and decorators.">
   <link rel="canonical" href="https://www.helmamay.com/enodia.html">
   <title>Enodia | Original Abstract Art for Interiors | Helmamay Studios</title>
   <style>
@@ -38,6 +38,7 @@
     @media (max-width: 700px) { h1 { font-size: 36px; } .gallery, .fields { grid-template-columns: 1fr; } .customize { margin-top: 60px; } }
   </style>
   <link rel="stylesheet" href="social-links.css">
+  <link rel="stylesheet" href="print-preview.css">
 </head>
 <body>
   <header>
@@ -55,17 +56,15 @@
       <figure><img src="Enodia2.png" alt="Enodia interior mockup 5" loading="lazy"></figure>
     </div>
     <section class="customize" aria-labelledby="customize-heading">
-      <h2 id="customize-heading">Customize This Artwork</h2>
-      <p>Explore framing and matting combinations, then request a custom trade quote.</p>
-      <div class="preview-area"><div class="frame" id="frame-preview"><div class="mat" id="mat-preview"><img src="Enodia.jpg" alt="Enodia framing and matting preview"></div></div></div>
+      <h2 id="customize-heading">Choose Your Print Size</h2>
+      <p>Choose a paper size and request a trade quote. Fine-art paper prints are made to order and supplied unframed. Room mockups show styling examples.</p>
+      <div class="preview-area"><div class="print-sheet"><img src="Enodia.jpg" alt="Enodia fine-art print preview"></div></div>
       <form id="trade-form" action="https://formspree.io/f/xeaewlqp" method="POST">
         <input type="hidden" name="Artwork" value="Enodia">
         <input type="hidden" name="_subject" value="Helmamay Studios Trade Quote — Enodia">
         <div class="fields">
-          <div class="field"><label for="print-size">Print Size</label><select id="print-size" name="Print Size" required><option>8 × 10 inches</option><option>16 × 20 inches</option><option>24 × 30 inches</option><option>Custom size — specify below</option></select></div>
+          <div class="field"><label for="print-size">Paper size</label><select id="print-size" name="Print Size" required><option value="8 × 10 inches" data-sheet="8 / 10">8 × 10 inches</option><option value="11 × 14 inches" data-sheet="11 / 14">11 × 14 inches</option><option value="16 × 20 inches" data-sheet="16 / 20" selected>16 × 20 inches</option><option value="24 × 30 inches" data-sheet="24 / 30">24 × 30 inches (subject to availability)</option><option value="Custom size">Custom size — specify below</option></select></div>
           <div class="field"><label for="quantity">Quantity</label><input id="quantity" name="Quantity" type="number" min="1" value="1" required></div>
-          <div class="field"><label for="frame-finish">Frame Finish</label><select id="frame-finish" name="Frame Finish"><option value="wood">Natural Wood</option><option value="black">Black</option><option value="white">White</option></select></div>
-          <div class="field"><label for="matting">Matting</label><select id="matting" name="Matting"><option value="white">White</option><option value="ivory">Ivory</option><option value="none">No Mat</option></select></div>
           <div class="field"><label for="name">Your Name *</label><input id="name" name="Name" autocomplete="name" required></div>
           <div class="field"><label for="company">Design Firm / Company *</label><input id="company" name="Company" required></div>
           <div class="field"><label for="email">Email Address *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
@@ -75,7 +74,7 @@
         <div class="field"><label for="notes">Project Details / Custom Size (optional)</label><textarea id="notes" name="Project Details" placeholder="Tell us about your project, requested dimensions, or timing."></textarea></div>
         <button class="submit" type="submit">Request a Trade Quote</button>
         <p id="form-status" role="status" aria-live="polite"></p>
-        <p class="smallprint">Frame and mat previews are illustrative. Final specifications and pricing will be confirmed in your quote.</p>
+        <p class="smallprint">The paper preview is illustrative. Final specifications and pricing will be confirmed in your quote.</p>
       </form>
     </section>
   </main>
@@ -101,7 +100,7 @@ const form = document.getElementById('trade-form');
       } finally { button.disabled = false; }
     });
   </script>
-<script src="customizer.js" defer></script>
+<script src="customizer.js?v=paper-1" defer></script>
   <script src="social-links.js" defer></script>
 </body>
 </html>
